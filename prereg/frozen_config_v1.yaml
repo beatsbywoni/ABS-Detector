@@ -1,0 +1,86 @@
+# ABS-Detector — Frozen Preregistration Config (P1 OULAD Academic Tilt)
+# v1  2026-06-15  | OSF: 8bn3j | freeze BEFORE main analysis.
+# 🔲 = author sign-off required (thresholds are academic judgment).
+
+meta:
+  project: ABS-Detector
+  osf_id: "8bn3j"
+  version: "v1"
+  dataset: "OULAD (Kuzilek, Hlosta & Zdrahal, 2017)"
+  license_data: "CC-BY-4.0"
+  target_journal: "IEEE Transactions on Learning Technologies"
+  prior_data_access: "none — fully data-blind; download only after archiving"
+
+events:
+  primary_E1:
+    rule: "union"
+    cond_a_within_student: "TMA_score <= within_student_weighted_mean(prior_TMA_same_module) - 1*SD"
+    cond_b_absolute_fail: "TMA_score < 40"
+  strict_E2:
+    rule: "TMA_score < 40"
+  first_assessment:
+    handling: "cohort_expectation(module x presentation); excluded from within-student E1 track"
+  grading_delay_days: 0        # event_time = submission_date + module_median_delay; this is the central estimate
+  grading_delay_sweep: [0, 7, 14]   # m1
+
+windows:
+  post_event_days: [7, 14]
+  placebo: "same student's post-assessment window after NON-shock assessments, same term phase"
+
+baseline_matching:
+  - term_phase_weeks_since_prev_assessment   # pre-deadline weeks controlled
+  - module_x_presentation
+  - weekday_weekend_composition
+  standardization_source: "baseline_window_only"   # no leakage from post-event window
+
+outcomes:
+  - id: engagement_magnitude   # mean daily clicks, within-student z, log1p
+    transform: "log1p -> within_student_z"
+  - id: engagement_latency     # days to first VLE access
+  - id: initiation_delay       # change in lead time of next TMA submission (secondary)
+  - id: next_performance       # next TMA score, within-student z
+composite:
+  members: [engagement_magnitude, engagement_latency]   # initiation_delay secondary
+  weights: "equal"             # 🔲 freeze weights
+  sign: "positive = more disengagement"
+
+choice_track:
+  composition: [content, forum_social, admin]
+  method: "compositional (Aitchison/closed proportions), non-directional"
+
+hypotheses:
+  H1: {type: confirmatory, model: "LMM event vs placebo, RE student + module; permutation null", direction: one_sided}
+  H2: {type: confirmatory, model: "Jonckheere-Terpstra monotone trend + LMM dose", direction: monotone}
+  H3: {type: estimation,   model: "exponential decay to baseline; recovery half-life + bootstrap CI"}
+  H4: {type: confirmatory, model: "Cox PH + logistic for Withdrawn; control shock magnitude, prior_ed, IMD, module", direction: one_sided}
+  H5: {type: confirmatory, model: "quantity LMM (directional) + composition multivariate (non-directional)"}
+  H6: {type: exploratory,  model: "event x (prior_ed / num_prev_attempts) interaction; CIs only"}
+
+inference:
+  alpha_one_sided: 0.005       # 🔲
+  alpha_two_sided: 0.005       # 🔲 (H5 composition)
+  permutation_p_max: 0.005
+  effect_floors:               # 🔲 all author-approved
+    H1_g_min: 0.05
+    H4_HR_min: 1.2
+  pass_rules: "see preregistration_v1.md §5.3 (deterministic)"
+
+exclusions:
+  no_prior_TMA: "exclude from E1 within-student track; keep in cohort track"
+  missing_score_or_date: "exclude, log counts"
+  active_window: "trim to studentRegistration date_registration..date_unregistration"
+  N_min_events_per_module_presentation: 50   # 🔲 flag in m2 LOO if below
+  missing_data_policy: "no imputation of outcomes; zero-click days = genuine non-engagement"
+
+robustness:
+  m1_event_definition_sweep: {events: [E1, E2], sd_threshold: [0.5, 1.0, 1.5], grading_delay: [0, 7, 14]}
+  m2_module_leave_one_out: true
+  m3_bootstrap_ci: {resample_unit: student}
+  m4_permutation_null: {shuffle: event_labels_within_student}
+  m5_presentation_split: ["2013", "2014"]
+  m6_discriminant_validity: {positive_shock_window: true}
+
+guardrails:
+  deviations: "registered + deviation report; never silent change"
+  raw_data: "read-only; reproducible via public URL + recorded SHA-256"
+  ai_use: "scripting/figures/drafting assisted; no human raters; disclosed per IEEE policy"

@@ -1,0 +1,38 @@
+section,quantity,v1_first_revision,v2_corrected_build,change_in_conclusion
+Table 1,E1 score-shock windows / placebo windows,"25,768 / 52,080","24,519 / 48,843",none
+Table 1,Unique students contributing E1 events / placebo,"14,661 / 18,418","14,657 / 18,254",none
+Table 1,E2 windows / unique students,"4,477 / 2,813","3,948 / 2,791",none
+Table 1,Withdrawals (survival sample),"2,826","2,493",none
+E1 (H1),paired g [95% CI]; one-sided permutation p,"0.018 [0.000, 0.037]; p = 0.023","0.012 [-0.005, 0.030]; p = 0.085",none (not supported in both)
+E1,pure relative underperformance g,"-0.001 [-0.018, 0.016]; p = 0.54","0.000 [-0.020, 0.018]; p = 0.51",none
+E1,student-cluster-robust b,"0.020 [0.007, 0.033]","0.014 [0.001, 0.028]; p = 0.032",none
+E1,magnitude / latency component g,"0.008 [-0.009, 0.028] / 0.020 [0.003, 0.039]","0.005 [-0.012, 0.022] / 0.015 [-0.002, 0.033]",none
+E1,weighting sensitivity range,0.008-0.020,0.005-0.015,none
+E1,events per student (mean / median / max),1.76 / 1 / 15,1.67 / 1 / 8,none
+E1 (H2),dose-response,"non-monotone; JT z = 1.97, p = 0.025","tertile means 0.001, 0.000, 0.042 (non-monotone); JT z = 3.04, p = 0.001",none (not supported)
+E1 (H4),flat recovery -> withdrawal HR [95% CI]; PH test,"1.08 [0.99, 1.18], p = 0.095; PH violated","1.32 [1.20, 1.46], p < 0.001; PH violated",VERDICT CHANGED: criterion now met; reported as exploratory (PH violated)
+E1 (H5),ILR composition omnibus p,0.16,0.082,none
+E2 (H1),paired g [95% CI],"0.140 [0.100, 0.182]","0.106 [0.065, 0.149]",none (supported; smaller)
+E2,magnitude / latency component g,"0.088 [0.050, 0.130] / 0.136 [0.099, 0.175]","0.057 [0.020, 0.106] / 0.113 [0.073, 0.156]",none
+E2,weighting sensitivity range,not reported,0.084-0.115,added
+E2 (A2),continuous model linear / quadratic b,"0.0023 (p = 0.034) / 0.0013 (p < 0.001)","0.0015 (p = 0.20) / 0.0015 (p < 0.001)",none
+E2 (A2),threshold step at score < 40 controlling trend,"0.055 [0.012, 0.097], p = 0.011","-0.005 [-0.055, 0.045], p = 0.85",CLAIM WITHDRAWN: no detectable discontinuity at the pass mark
+E2 (H2),dose-response within failures,"flat; JT z = 0.58, p = 0.28","tertile means -0.002, 0.050, 0.061; JT z = 1.84, p = 0.033",none (not supported)
+E2 (H3),recovery within ~2 weeks,supported (day-14 relative engagement 1.08 SE 0.37),not supported (day-14 relative engagement 0.71 SE 0.06),VERDICT CHANGED: 'transient' withdrawn
+E2 (H4),flat recovery -> withdrawal HR; PH,"0.90 [0.77, 1.06], p = 0.21; PH violated","1.13 [0.95, 1.35], p = 0.17; PH satisfied; MDES ~1.29",none (not supported)
+E2 (H5),ILR composition omnibus,"T2 = 18.7, p < 0.001 (2,447 students)","T2 = 19.9, p < 0.001 (2,412 students)",none (supported)
+Robustness,positive-shock discriminant g,-0.018,"-0.016 [-0.035, 0.003]",none
+Robustness,grading-delay sweep g (7 d / 14 d),0.006 / 0.024,0.003 / 0.019,none
+Robustness,module leave-one-out range (E1),about 0.01-0.04,0.002-0.025,none
+Robustness,cohort split 2013 / 2014 (E1),not reported separately,"-0.017 [-0.042, 0.007] / 0.039 [0.014, 0.063]",added
+Positive vs negative shocks,|shock| negative / positive; mean event day,2.88 / 2.58; 111 / 101,2.91 / 2.59; 112 / 103,none
+Reproducibility E2 module (d_z),positive; RE mean; I2; PI,"7/7; 0.135 [0.095, 0.175]; 0%; [0.082, 0.187]","6/7; 0.097 [0.057, 0.138]; 0%; [0.045, 0.150]",none (reproduces; PI above zero)
+Reproducibility E2 module-presentation (d_z),positive; sig+/sig-; RE mean; I2; PI,"20/22; 8/0; 0.131 [0.093, 0.170]; 0%; [0.091, 0.172]","18/22; 3/0; 0.096 [0.056, 0.136]; 0%; [0.054, 0.139]",none (reproduces; PI above zero)
+Reproducibility E2 assessment (b),contexts; positive; sig+/sig-; RE mean; I2; PI,"188 (67 pooled); 55/67; 15/1; 0.123 [0.086, 0.160]; 47.4%; [-0.080, 0.325]","84 (63 pooled); 47/63; 16/2; 0.119 [0.078, 0.161]; 53.9%; [-0.116, 0.355]",none (direction consistent); context count corrected
+Reproducibility,tau2 by DL / Paule-Mandel / REML (E2 module-presentation),0 / 0 / 0,0.00000 / 0.00000 / 0.00001,none
+Reproducibility E1 module-presentation (d_z),positive; RE mean; I2; PI,"16/22; 0.030 [0.003, 0.056]; 57.7%; [-0.073, 0.132]","14/22; 0.020 [-0.008, 0.048]; 59.7%; [-0.089, 0.129]",none (does not reproduce as reliably positive)
+Reproducibility,pooling comparison (full / partial / no-pooling median),0.140 / 0.131 / 0.136,0.106 / 0.096 / 0.109,none (agree)
+Reproducibility,threshold sensitivity (assessment level min 10 / 20 / 30),71/92 / 55/67 / 45/54,57/77 / 47/63 / 37/49,none
+Reproducibility,domain contrast (between-student b; within-student d_z),"0.250 vs 0.121 (p = 0.033); 0.155 vs 0.122 (p = 0.44)","0.253 vs 0.079 (p = 0.011); 0.149 vs 0.065 (p = 0.056)",exploratory in both
+Reproducibility,failure base-rate moderator at assessment level (Spearman rho),"-0.44, p < 0.001","-0.25, p = 0.049",weaker
+Reproducibility,students contributing E2 events to >1 module-presentation,not reported,"113 of 2,791 (4.0%)",added

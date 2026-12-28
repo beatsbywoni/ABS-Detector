@@ -1,0 +1,11 @@
+pyyaml
+numpy
+pandas
+pyarrow
+scipy
+lifelines
+matplotlib
+tabulate
+statsmodels
+python-docx
+Pillow

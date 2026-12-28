@@ -1,0 +1,7 @@
+hypothesis,claim,estimate,test,verdict
+H1,post-setback disengagement,"g=0.012 [-0.005,0.030]",perm p=0.0846,FAIL
+H2,dose-response,"bin means=[0.001, 0.0, 0.042]",JT z=3.04 p=0.0012,FAIL
+H3,recovery,peak dip=0.511@d16 half-life=nan,dip_CI>0=True,FAIL
+H4,flat-recovery->withdrawal,HR=1.322,p=0.0000,PASS
+H5,execution-choice decomp,quantity g=0.005 p=0.3011; comp shift p=0.9152,"q=False,c=False",FAIL
+H6,heterogeneity (exploratory),"rho(prior_ed,effect)=0.005",p=0.5829,exploratory

@@ -1,0 +1,16 @@
+# Environment used for the v2 and v3 analyses — author's machine, macOS, Python 3.11
+# Regenerate an exact lock with:  python3 -m pip freeze > environment_lock.txt
+python                 3.11
+numpy                  2.4
+pandas                 2.3
+pyarrow                (as installed with pandas)
+scipy                  1.17
+statsmodels            (as installed; used for cluster-robust OLS and meta-regression)
+lifelines              0.30
+matplotlib             3.11
+pyyaml, tabulate       (as installed)
+pandoc                 (document build only)
+
+# Data provenance (local record; see README_reproduction.md)
+# OULAD retrieved via src/collect/download_oulad.sh; data_raw/data_manifest.md generated 2026-06-15T12:21:41Z (21:21 KST)
+# Configuration deposited on OSF: 2026-06-15 20:14 KST (server timestamp on the files)
